@@ -7,5 +7,64 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Document</title>
 	</head>
-	<body></body>
+	<body>
+		<form>
+			<div class="form-header">
+				<h2>Sign Up</h2>
+			</div>
+			<div class="name-fields-container">
+				<div class="first-name-field name-field">
+					<label for="first-name">FIRST NAME</label>
+					<input type="text" id="first-name" name="first-name" />
+				</div>
+
+				<div class="last-name-field name-field">
+					<label for="last-name">LAST NAME</label>
+					<input type="text" id="last-name" name="last-name" />
+				</div>
+			</div>
+
+			<div class="email-field-container">
+				<label for="email">EMAIL</label>
+				<input type="email" id="email" name="email" />
+			</div>
+
+			<div class="country-fields-container">
+				<div class="country-field">
+					<label for="country">COUNTRY</label>
+					<select name="country" id="country">
+						<option value="">Select a Country</option>
+						<option value="fr">France</option>
+						<option value="de">Germany</option>
+						<option value="nl">The Netherlands</option>
+						<option value="ch">Switzerland</option>
+					</select>
+				</div>
+				<div class="postal-code-field">
+					<label for="postal-code">POSTAL CODE</label>
+					<input type="text" name="postal-code" id="postal-code" />
+				</div>
+			</div>
+
+			<div class="password-fields-container">
+				<div class="password-field">
+					<label for="password">PASSWORD</label>
+					<input type="password" id="password" name="password" />
+				</div>
+
+				<div class="password-field">
+					<label for="confirm-password">CONFIRM PASSWORD</label>
+					<input
+						type="text"
+						id="confirm-password"
+						name="confirm-password"
+					/>
+				</div>
+			</div>
+
+			<div class="submit-form-btn-container">
+				<button class="submit-btn">Submit</button>
+			</div>
+		</form>
+	</body>
 </html>

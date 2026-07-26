@@ -1,8 +1,106 @@
 :root {
+	--main-bg-clr: #e6e6ea;
+	--form-bg-clr: #ffffff;
+	--label-clr: #000000;
+	--submit-btn-clr: #5e4b56;
+	--header-clr: #291720;
 }
 
 * {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
+}
+label {
+	color: var(--label-clr);
+	font-weight: 500;
+}
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+}
+
+body {
+	min-height: 100vh;
+	background-color: var(--main-bg-clr);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+form {
+	padding: 10px 0px;
+	background-color: var(--form-bg-clr);
+	box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+	border-radius: 8px;
+}
+
+input,
+select {
+	border-radius: 4px;
+	padding: 10px 16px;
+}
+
+form > div:first-child {
+	padding: 10px 0px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+form > div:first-child h1 {
+	color: var(--header-clr);
+}
+
+.name-fields-container {
+	display: flex;
+	border: 2px solid red;
+	gap: 6px;
+}
+
+.form-header ~ *:not(.submit-form-btn-container) {
+	padding: 12px;
+	border: 2px solid rebeccapurple;
+}
+
+.name-field,
+.email-field-container,
+.country-field,
+.postal-code-field,
+.password-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.submit-form-btn-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 5px 0px;
+	border: 2px solid red;
+}
+
+.password-fields-container {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+.submit-form-btn-container button {
+	padding: 18px 80px;
+	background-color: var(--submit-btn-clr);
+	color: white;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	text-transform: uppercase;
+	font-weight: bold;
+}
+
+.country-fields-container {
+	display: flex;
 }

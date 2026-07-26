@@ -19,8 +19,10 @@ label {
 input,
 button,
 textarea,
-select {
+select,
+label {
 	font: inherit;
+	display: block;
 }
 
 body {
@@ -29,6 +31,9 @@ body {
 	display: flex;
 	justify-content: center;
 	align-items: center;
+}
+select {
+	width: 100%;
 }
 
 form {
@@ -55,15 +60,15 @@ form > div:first-child h1 {
 	color: var(--header-clr);
 }
 
-.name-fields-container {
+.name-fields-container,
+.country-fields-container {
 	display: flex;
-	border: 2px solid red;
+
 	gap: 6px;
 }
 
 .form-header ~ *:not(.submit-form-btn-container) {
 	padding: 12px;
-	border: 2px solid rebeccapurple;
 }
 
 .name-field,
@@ -81,7 +86,6 @@ form > div:first-child h1 {
 	justify-content: center;
 	align-items: center;
 	padding: 5px 0px;
-	border: 2px solid red;
 }
 
 .password-fields-container {
@@ -101,6 +105,7 @@ form > div:first-child h1 {
 	font-weight: bold;
 }
 
-.country-fields-container {
-	display: flex;
+select {
+	background-color: white;
+	padding: 10px 55px;
 }

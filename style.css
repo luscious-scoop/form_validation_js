@@ -20,7 +20,8 @@ input,
 button,
 textarea,
 select,
-label {
+label,
+option {
 	font: inherit;
 	display: block;
 }
@@ -43,10 +44,18 @@ form {
 	border-radius: 8px;
 }
 
-input,
-select {
+input {
 	border-radius: 4px;
 	padding: 10px 16px;
+	transition: box-shadow 0.3s ease;
+}
+
+select {
+	border-radius: 4px;
+}
+
+input:focus {
+	box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
 form > div:first-child {
@@ -108,4 +117,5 @@ form > div:first-child h1 {
 select {
 	background-color: white;
 	padding: 10px 55px;
+	font-weight: 500;
 }

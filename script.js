@@ -61,7 +61,7 @@ const ValidationChecker = (function () {
 	};
 
 	const emptyFieldChecker = (element) => {
-		let validation = false;
+		let satisfyConstraint = false;
 		if (element.value === '') {
 			element.setCustomValidity(`${inputErrorMsgs.fieldEmpty}`);
 
@@ -72,7 +72,10 @@ const ValidationChecker = (function () {
 		} else {
 			ScreenController.removeErrorSpan(element.parentNode);
 			element.setCustomValidity('');
+			satisfyConstraint = true;
 		}
+
+		return satisfyConstraint;
 	};
 
 	return {

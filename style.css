@@ -115,3 +115,7 @@ select {
 	background-color: white;
 	border: 2px solid black;
 }
+
+.name-field {
+	padding-bottom: 2px;
+}

@@ -49,14 +49,6 @@ const ScreenController = (function () {
 		ValidationChecker.emptyFieldChecker(lastNameInput);
 	});
 
-	firstNameInput.addEventListener('focusout', () => {
-		ValidationChecker.emptyFieldChecker(firstNameInput);
-	});
-
-	lastNameInput.addEventListener('focusout', () => {
-		ValidationChecker.emptyFieldChecker(lastNameInput);
-	});
-
 	return {
 		createErrorMsgSpan,
 		removeErrorSpan,
@@ -69,13 +61,17 @@ const ValidationChecker = (function () {
 	};
 
 	const emptyFieldChecker = (element) => {
+		let validation = false;
 		if (element.value === '') {
+			element.setCustomValidity(`${inputErrorMsgs.fieldEmpty}`);
+
 			ScreenController.createErrorMsgSpan(
 				element.parentNode,
 				inputErrorMsgs.fieldEmpty,
 			);
 		} else {
 			ScreenController.removeErrorSpan(element.parentNode);
+			element.setCustomValidity('');
 		}
 	};
 

@@ -35,6 +35,9 @@ body {
 }
 
 form {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 	padding: 10px 0px;
 	background-color: var(--form-bg-clr);
 	box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
@@ -116,6 +119,17 @@ select {
 	border: 2px solid black;
 }
 
-.name-field {
-	padding-bottom: 2px;
+span {
+	color: red;
+}
+
+input:user-invalid,
+input:user-invalid:focus {
+	outline: 2px solid red;
+	border: none;
+}
+input:user-valid,
+input:user-valid:focus {
+	outline: 2px solid green;
+	border: none;
 }

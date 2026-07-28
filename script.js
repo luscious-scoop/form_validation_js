@@ -49,9 +49,16 @@ const ScreenController = (function () {
 		ValidationChecker.validator(lastNameInput, 'name');
 	});
 
+	const hideError = (parentNode) => {
+		removeErrorSpan(parentNode);
+	};
+	const ShowError = (parentNode, error) => {
+		createErrorMsgSpan(parentNode, error);
+	};
+
 	return {
-		createErrorMsgSpan,
-		removeErrorSpan,
+		ShowError,
+		hideError,
 	};
 })();
 
@@ -59,6 +66,7 @@ const ValidationChecker = (function () {
 	const inputErrorMsgs = {
 		fieldEmpty: 'Field cannot be empty',
 		includeNum: 'Name can not include a number',
+		emailPattern: 'Please enter a valid email eg. scoop@gmail.com',
 	};
 
 	const emptyFieldChecker = (element) => {
@@ -79,19 +87,31 @@ const ValidationChecker = (function () {
 		return satisfyConstraint;
 	};
 
+	const emailChecker = (element) => {
+		let pattern = new RegExp(`^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$`);
+		let satisfyConstraint = false;
+
+		if (!pattern.test(element.value)) {
+			satisfyConstraint = true;
+		}
+		return satisfyConstraint;
+	};
+
 	const validator = (element, type = 'name') => {
 		if (type === 'name') {
 			if (includesNumberChecker(element) && emptyFieldChecker(element)) {
-				ScreenController.removeErrorSpan(element.parentNode);
+				ScreenController.hideError(element.parentNode);
+
 				element.setCustomValidity('');
 			} else if (!includesNumberChecker(element)) {
-				ScreenController.createErrorMsgSpan(
+				ScreenController.ShowError(
 					element.parentNode,
 					inputErrorMsgs.includeNum,
 				);
+
 				element.setCustomValidity(`${inputErrorMsgs.includeNum}`);
 			} else {
-				ScreenController.createErrorMsgSpan(
+				ScreenController.ShowError(
 					element.parentNode,
 					inputErrorMsgs.fieldEmpty,
 				);

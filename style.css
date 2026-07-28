@@ -123,13 +123,11 @@ span {
 	color: red;
 }
 
-input:user-invalid,
-input:user-invalid:focus {
+input:user-invalid {
 	outline: 2px solid red;
 	border: none;
 }
-input:user-valid,
-input:user-valid:focus {
+input:user-valid {
 	outline: 2px solid green;
 	border: none;
 }

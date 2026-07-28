@@ -25,6 +25,10 @@ const ScreenController = (function () {
 		'.confirm-pw-container',
 	);
 
+	const form = document.querySelector('form');
+
+	const getForm = () => form;
+
 	const removeErrorSpan = (container) => {
 		const errorSpan = container.querySelector('span');
 		if (errorSpan) {
@@ -41,15 +45,15 @@ const ScreenController = (function () {
 		container.appendChild(errorSpan);
 	};
 
-	firstNameInput.addEventListener('input', () => {
+	firstNameInput.addEventListener('focusout', () => {
 		ValidationChecker.validator(firstNameInput, 'field', 'number');
 	});
 
-	lastNameInput.addEventListener('input', () => {
+	lastNameInput.addEventListener('focusout', () => {
 		ValidationChecker.validator(lastNameInput, 'field', 'number');
 	});
 
-	emailInput.addEventListener('input', () => {
+	emailInput.addEventListener('focusout', () => {
 		ValidationChecker.validator(emailInput, true, false, true);
 	});
 
@@ -63,6 +67,7 @@ const ScreenController = (function () {
 	return {
 		ShowError,
 		hideError,
+		getForm,
 	};
 })();
 

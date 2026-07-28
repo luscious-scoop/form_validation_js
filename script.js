@@ -42,11 +42,11 @@ const ScreenController = (function () {
 	};
 
 	firstNameInput.addEventListener('input', () => {
-		ValidationChecker.emptyFieldChecker(firstNameInput);
+		ValidationChecker.validator(firstNameInput, 'name');
 	});
 
 	lastNameInput.addEventListener('input', () => {
-		ValidationChecker.emptyFieldChecker(lastNameInput);
+		ValidationChecker.validator(lastNameInput, 'name');
 	});
 
 	return {
@@ -58,27 +58,54 @@ const ScreenController = (function () {
 const ValidationChecker = (function () {
 	const inputErrorMsgs = {
 		fieldEmpty: 'Field cannot be empty',
+		includeNum: 'Name can not include a number',
 	};
 
 	const emptyFieldChecker = (element) => {
 		let satisfyConstraint = false;
 		if (element.value === '') {
-			element.setCustomValidity(`${inputErrorMsgs.fieldEmpty}`);
-
 			ScreenController.createErrorMsgSpan(
 				element.parentNode,
 				inputErrorMsgs.fieldEmpty,
 			);
+			element.setCustomValidity(`${inputErrorMsgs.fieldEmpty}`);
 		} else {
-			ScreenController.removeErrorSpan(element.parentNode);
-			element.setCustomValidity('');
 			satisfyConstraint = true;
+			element.setCustomValidity('');
 		}
 
 		return satisfyConstraint;
 	};
 
+	const includesNumberChecker = (element) => {
+		let numbers = new RegExp('([0-9]|[1-9][0-9]|[1-9][0-9][0-9])');
+		let satisfyConstraint = false;
+		if (numbers.test(element.value)) {
+			ScreenController.createErrorMsgSpan(
+				element.parentNode,
+				inputErrorMsgs.includeNum,
+			);
+
+			element.setCustomValidity(`${inputErrorMsgs.includeNum}`);
+		} else {
+			element.setCustomValidity('');
+			satisfyConstraint = true;
+		}
+		return satisfyConstraint;
+	};
+
+	const validator = (element, type = 'name') => {
+		if (type === 'name') {
+			if (includesNumberChecker(element) && emptyFieldChecker(element)) {
+				ScreenController.removeErrorSpan(element.parentNode);
+			}
+			return;
+		}
+	};
+
 	return {
 		emptyFieldChecker,
+		includesNumberChecker,
+		validator,
 	};
 })();

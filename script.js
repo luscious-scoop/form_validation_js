@@ -42,11 +42,15 @@ const ScreenController = (function () {
 	};
 
 	firstNameInput.addEventListener('input', () => {
-		ValidationChecker.validator(firstNameInput, 'name');
+		ValidationChecker.validator(firstNameInput, 'field', 'number');
 	});
 
 	lastNameInput.addEventListener('input', () => {
-		ValidationChecker.validator(lastNameInput, 'name');
+		ValidationChecker.validator(lastNameInput, 'field', 'number');
+	});
+
+	emailInput.addEventListener('input', () => {
+		ValidationChecker.validator(emailInput, true, false, true);
 	});
 
 	const hideError = (parentNode) => {
@@ -84,40 +88,60 @@ const ValidationChecker = (function () {
 		if (!numbers.test(element.value)) {
 			satisfyConstraint = true;
 		}
+
 		return satisfyConstraint;
 	};
 
 	const emailChecker = (element) => {
-		let pattern = new RegExp(`^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$`);
+		const emailRegExp =
+			/^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d-]+(?:\.[a-z\d-]+)*$/i;
 		let satisfyConstraint = false;
 
-		if (!pattern.test(element.value)) {
+		if (emailRegExp.test(element.value)) {
 			satisfyConstraint = true;
 		}
+
 		return satisfyConstraint;
 	};
 
-	const validator = (element, type = 'name') => {
-		if (type === 'name') {
-			if (includesNumberChecker(element) && emptyFieldChecker(element)) {
-				ScreenController.hideError(element.parentNode);
+	const validator = (
+		element,
+		field = false,
+		number = false,
+		email = false,
+	) => {
+		let emptyFieldConstraint = false;
+		let notIncludeNumberConstraint = false;
+		let emailValidConstraint = false;
+		let error = false;
+		if (field) {
+			emptyFieldConstraint = emptyFieldChecker(element);
 
-				element.setCustomValidity('');
-			} else if (!includesNumberChecker(element)) {
-				ScreenController.ShowError(
-					element.parentNode,
-					inputErrorMsgs.includeNum,
-				);
-
-				element.setCustomValidity(`${inputErrorMsgs.includeNum}`);
-			} else {
-				ScreenController.ShowError(
-					element.parentNode,
-					inputErrorMsgs.fieldEmpty,
-				);
-				element.setCustomValidity(`${inputErrorMsgs.fieldEmpty}`);
+			if (!emptyFieldConstraint && !error) {
+				error = inputErrorMsgs.fieldEmpty;
 			}
-			return;
+		}
+		if (number) {
+			notIncludeNumberConstraint = includesNumberChecker(element);
+
+			if (!notIncludeNumberConstraint && !error) {
+				error = inputErrorMsgs.includeNum;
+			}
+		}
+		if (email) {
+			emailValidConstraint = emailChecker(element);
+
+			if (!emailValidConstraint && !error) {
+				error = inputErrorMsgs.emailPattern;
+			}
+		}
+
+		if (!error) {
+			ScreenController.hideError(element.parentNode);
+			element.setCustomValidity('');
+		} else {
+			ScreenController.ShowError(element.parentNode, error);
+			element.setCustomValidity(`${error}`);
 		}
 	};
 

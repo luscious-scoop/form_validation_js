@@ -63,15 +63,8 @@ const ValidationChecker = (function () {
 
 	const emptyFieldChecker = (element) => {
 		let satisfyConstraint = false;
-		if (element.value === '') {
-			ScreenController.createErrorMsgSpan(
-				element.parentNode,
-				inputErrorMsgs.fieldEmpty,
-			);
-			element.setCustomValidity(`${inputErrorMsgs.fieldEmpty}`);
-		} else {
+		if (element.value !== '') {
 			satisfyConstraint = true;
-			element.setCustomValidity('');
 		}
 
 		return satisfyConstraint;
@@ -80,15 +73,7 @@ const ValidationChecker = (function () {
 	const includesNumberChecker = (element) => {
 		let numbers = new RegExp('([0-9]|[1-9][0-9]|[1-9][0-9][0-9])');
 		let satisfyConstraint = false;
-		if (numbers.test(element.value)) {
-			ScreenController.createErrorMsgSpan(
-				element.parentNode,
-				inputErrorMsgs.includeNum,
-			);
-
-			element.setCustomValidity(`${inputErrorMsgs.includeNum}`);
-		} else {
-			element.setCustomValidity('');
+		if (!numbers.test(element.value)) {
 			satisfyConstraint = true;
 		}
 		return satisfyConstraint;
@@ -98,6 +83,19 @@ const ValidationChecker = (function () {
 		if (type === 'name') {
 			if (includesNumberChecker(element) && emptyFieldChecker(element)) {
 				ScreenController.removeErrorSpan(element.parentNode);
+				element.setCustomValidity('');
+			} else if (!includesNumberChecker(element)) {
+				ScreenController.createErrorMsgSpan(
+					element.parentNode,
+					inputErrorMsgs.includeNum,
+				);
+				element.setCustomValidity(`${inputErrorMsgs.includeNum}`);
+			} else {
+				ScreenController.createErrorMsgSpan(
+					element.parentNode,
+					inputErrorMsgs.fieldEmpty,
+				);
+				element.setCustomValidity(`${inputErrorMsgs.fieldEmpty}`);
 			}
 			return;
 		}

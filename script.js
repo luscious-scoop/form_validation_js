@@ -57,6 +57,10 @@ const ScreenController = (function () {
 		ValidationChecker.validator(emailInput, true, false, true);
 	});
 
+	passwordInput.addEventListener('focusout', () => {
+		ValidationChecker.validator(passwordInput, true, false, false, true);
+	});
+
 	const hideError = (parentNode) => {
 		removeErrorSpan(parentNode);
 	};
@@ -76,6 +80,8 @@ const ValidationChecker = (function () {
 		fieldEmpty: 'Field cannot be empty',
 		includeNum: 'Name can not include a number',
 		emailPattern: 'Please enter a valid email eg. scoop@gmail.com',
+		pwPattern:
+			'password must contain minimum  of eight characters, at least one uppercase letter, one lowercase letter , one number and one special character',
 	};
 
 	const emptyFieldChecker = (element) => {
@@ -109,15 +115,29 @@ const ValidationChecker = (function () {
 		return satisfyConstraint;
 	};
 
+	const passwordPatternChecker = (element) => {
+		let satisfyConstraint = false;
+		let regex =
+			/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@.#$!%*?&])[A-Za-z\d@.#$!%*?&]{8,15}$/;
+
+		if (regex.test(element.value)) {
+			satisfyConstraint = true;
+		}
+
+		return satisfyConstraint;
+	};
+
 	const validator = (
 		element,
 		field = false,
 		number = false,
 		email = false,
+		passwordPattern = false,
 	) => {
 		let emptyFieldConstraint = false;
 		let notIncludeNumberConstraint = false;
 		let emailValidConstraint = false;
+		let passwordPatternConstraint = false;
 		let error = false;
 		if (field) {
 			emptyFieldConstraint = emptyFieldChecker(element);
@@ -138,6 +158,14 @@ const ValidationChecker = (function () {
 
 			if (!emailValidConstraint && !error) {
 				error = inputErrorMsgs.emailPattern;
+			}
+		}
+
+		if (passwordPattern) {
+			passwordPatternConstraint = passwordPatternChecker(element);
+
+			if (!passwordPatternConstraint && !error) {
+				error = inputErrorMsgs.pwPattern;
 			}
 		}
 

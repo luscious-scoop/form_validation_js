@@ -61,6 +61,19 @@ const ScreenController = (function () {
 		ValidationChecker.validator(passwordInput, true, false, false, true);
 	});
 
+	confirmPasswordInput.addEventListener('focusout', () => {
+		console.log('here');
+		ValidationChecker.validator(
+			confirmPasswordInput,
+			true,
+			false,
+			false,
+			true,
+			passwordInput,
+			true,
+		);
+	});
+
 	const hideError = (parentNode) => {
 		removeErrorSpan(parentNode);
 	};
@@ -82,6 +95,7 @@ const ValidationChecker = (function () {
 		emailPattern: 'Please enter a valid email eg. scoop@gmail.com',
 		pwPattern:
 			'password must contain minimum  of eight characters, at least one uppercase letter, one lowercase letter , one number and one special character',
+		pwMatch: 'Password Should Match',
 	};
 
 	const emptyFieldChecker = (element) => {
@@ -115,6 +129,15 @@ const ValidationChecker = (function () {
 		return satisfyConstraint;
 	};
 
+	const passwordMatchChecker = (password, confirmPassword) => {
+		let satisfyConstraint = false;
+		if (password.value !== '' && password.value === confirmPassword.value) {
+			satisfyConstraint = true;
+			console.log('condition');
+		}
+		return satisfyConstraint;
+	};
+
 	const passwordPatternChecker = (element) => {
 		let satisfyConstraint = false;
 		let regex =
@@ -133,11 +156,14 @@ const ValidationChecker = (function () {
 		number = false,
 		email = false,
 		passwordPattern = false,
+		secondElement = false,
+		passwordMatch = false,
 	) => {
 		let emptyFieldConstraint = false;
 		let notIncludeNumberConstraint = false;
 		let emailValidConstraint = false;
 		let passwordPatternConstraint = false;
+		let passwordMatchConstraint = false;
 		let error = false;
 		if (field) {
 			emptyFieldConstraint = emptyFieldChecker(element);
@@ -166,6 +192,17 @@ const ValidationChecker = (function () {
 
 			if (!passwordPatternConstraint && !error) {
 				error = inputErrorMsgs.pwPattern;
+			}
+		}
+
+		if (passwordMatch && secondElement) {
+			passwordMatchConstraint = passwordMatchChecker(
+				secondElement,
+				element,
+			);
+
+			if (!passwordMatchConstraint && !error) {
+				error = inputErrorMsgs.pwMatch;
 			}
 		}
 

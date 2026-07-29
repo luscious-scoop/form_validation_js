@@ -87,11 +87,11 @@ const ScreenController = (function () {
 	const toggleShowHidePassword = (icon, inputElement) => {
 		console.log(icon.src);
 		if (inputElement.type === 'password') {
-			icon.src = './icons/view.png';
+			icon.src = './icons/hide.png';
 			inputElement.type = 'text';
 			console.log('here');
 		} else {
-			icon.src = './icons/hide.png';
+			icon.src = './icons/view.png';
 			inputElement.type = 'password';
 			console.log('lol');
 		}

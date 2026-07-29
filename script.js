@@ -48,23 +48,23 @@ const ScreenController = (function () {
 		container.appendChild(errorSpan);
 	};
 
-	firstNameInput.addEventListener('focusout', () => {
+	firstNameInput.addEventListener('input', () => {
 		ValidationChecker.validator(firstNameInput, 'field', 'number');
 	});
 
-	lastNameInput.addEventListener('focusout', () => {
+	lastNameInput.addEventListener('input', () => {
 		ValidationChecker.validator(lastNameInput, 'field', 'number');
 	});
 
-	emailInput.addEventListener('focusout', () => {
+	emailInput.addEventListener('input', () => {
 		ValidationChecker.validator(emailInput, true, false, true);
 	});
 
-	passwordInput.addEventListener('focusout', () => {
+	passwordInput.addEventListener('input', () => {
 		ValidationChecker.validator(passwordInput, true, false, false, true);
 	});
 
-	confirmPasswordInput.addEventListener('focusout', () => {
+	confirmPasswordInput.addEventListener('input', () => {
 		console.log('here');
 		ValidationChecker.validator(
 			confirmPasswordInput,
@@ -120,7 +120,7 @@ const ScreenController = (function () {
 		hideError(postalCodeInput.parentNode);
 	});
 
-	postalCodeInput.addEventListener('focusout', () => {
+	postalCodeInput.addEventListener('input', () => {
 		ValidationChecker.checkPostalCode();
 	});
 

@@ -21,9 +21,12 @@ const ScreenController = (function () {
 	const postalCodeContainer = document.querySelector('.postal-code-field');
 
 	const passwordContainer = document.querySelector('.pw-container');
+	const passwordIcon = passwordContainer.querySelector('img');
+
 	const confirmPasswordContainer = document.querySelector(
 		'.confirm-pw-container',
 	);
+	const confirmPasswordIcon = confirmPasswordContainer.querySelector('img');
 
 	const form = document.querySelector('form');
 
@@ -80,6 +83,29 @@ const ScreenController = (function () {
 	const ShowError = (parentNode, error) => {
 		createErrorMsgSpan(parentNode, error);
 	};
+
+	const toggleShowHidePassword = (icon, inputElement) => {
+		console.log(icon.src);
+		if (inputElement.type === 'password') {
+			icon.src = './icons/view.png';
+			inputElement.type = 'text';
+			console.log('here');
+		} else {
+			icon.src = './icons/hide.png';
+			inputElement.type = 'password';
+			console.log('lol');
+		}
+	};
+
+	passwordIcon.addEventListener('click', () => {
+		toggleShowHidePassword(passwordIcon, passwordInput);
+	});
+
+	console.log(passwordIcon);
+
+	confirmPasswordIcon.addEventListener('click', () => {
+		toggleShowHidePassword(confirmPasswordIcon, confirmPasswordInput);
+	});
 
 	return {
 		ShowError,

@@ -117,6 +117,7 @@ const ScreenController = (function () {
 			postalCodeInput.disabled = true;
 			postalCodeInput.value = '';
 		}
+		hideError(postalCodeInput.parentNode);
 	});
 
 	postalCodeInput.addEventListener('focusout', () => {

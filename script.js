@@ -120,7 +120,9 @@ const ScreenController = (function () {
 			postalCodeInput.disabled = true;
 			postalCodeInput.value = '';
 		}
+		postalCodeInput.value = '';
 		hideError(postalCodeInput.parentNode);
+		postalCodeInput.setCustomValidity('');
 	});
 
 	postalCodeInput.addEventListener('input', () => {

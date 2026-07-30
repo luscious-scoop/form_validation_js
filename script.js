@@ -8,6 +8,7 @@ const ScreenController = (function () {
 	const postalCodeInput = document.querySelector('#postal-code');
 	const passwordInput = document.querySelector('#password');
 	const confirmPasswordInput = document.querySelector('#confirm-password');
+	const submitBtn = document.querySelector('.submit-btn');
 
 	// input containers
 
@@ -112,6 +113,8 @@ const ScreenController = (function () {
 
 	selectInput.addEventListener('change', () => {
 		if (selectInput.value !== '') {
+			hideError(selectInput.parentNode);
+			selectInput.setCustomValidity('');
 			postalCodeInput.disabled = false;
 		} else {
 			postalCodeInput.disabled = true;
@@ -124,12 +127,28 @@ const ScreenController = (function () {
 		ValidationChecker.checkPostalCode();
 	});
 
+	submitBtn.addEventListener('click', (e) => {
+		e.preventDefault();
+
+		ValidationChecker.validateAll();
+	});
+
+	const getFirstNameInput = () => firstNameInput;
+	const getLastNameInput = () => lastNameInput;
+	const getPasswordInput = () => passwordInput;
+	const getConfirmPasswordInput = () => confirmPasswordInput;
+	const getEmailInput = () => emailInput;
 	return {
 		ShowError,
 		hideError,
 		getForm,
 		getCountryField,
 		getPostalCodeField,
+		getFirstNameInput,
+		getLastNameInput,
+		getPasswordInput,
+		getConfirmPasswordInput,
+		getEmailInput,
 	};
 })();
 
@@ -141,6 +160,7 @@ const ValidationChecker = (function () {
 		pwPattern:
 			'password must contain minimum  of eight characters, at least one uppercase letter, one lowercase letter , one number and one special character',
 		pwMatch: 'Password Should Match',
+		countrySelect: 'Please select a country',
 	};
 
 	const emptyFieldChecker = (element) => {
@@ -304,10 +324,60 @@ const ValidationChecker = (function () {
 		}
 	}
 
+	const validateAll = () => {
+		const countryInput = ScreenController.getCountryField();
+		if (countryInput.value === '') {
+			ScreenController.ShowError(
+				countryInput.parentNode,
+				inputErrorMsgs.countrySelect,
+			);
+			countryInput.setCustomValidity(`${inputErrorMsgs.countrySelect}`);
+		} else {
+			ScreenController.hideError(countryInput.parentNode);
+			countryInput.setCustomValidity('');
+		}
+
+		const firstNameInput = ScreenController.getFirstNameInput();
+		const lastNameInput = ScreenController.getLastNameInput();
+		const emailInput = ScreenController.getEmailInput();
+		const passwordInput = ScreenController.getPasswordInput();
+		const confirmPasswordInput = ScreenController.getConfirmPasswordInput();
+		const postalCodeInput = ScreenController.getPostalCodeField();
+
+		ValidationChecker.validator(firstNameInput, 'field', 'number');
+		ValidationChecker.validator(lastNameInput, 'field', 'number');
+		ValidationChecker.validator(emailInput, true, false, true);
+
+		ValidationChecker.validator(passwordInput, true, false, false, true);
+
+		ValidationChecker.validator(
+			confirmPasswordInput,
+			true,
+			false,
+			false,
+			true,
+			passwordInput,
+			true,
+		);
+		if (
+			postalCodeInput.value === '' &&
+			postalCodeInput.disabled === false
+		) {
+			ScreenController.ShowError(
+				postalCodeInput.parentNode,
+				inputErrorMsgs.fieldEmpty,
+			);
+			postalCodeInput.setCustomValidity(`${inputErrorMsgs.fieldEmpty}`);
+		} else if (postalCodeInput.value !== '' && countryInput.value !== '') {
+			checkPostalCode();
+		}
+	};
+
 	return {
 		emptyFieldChecker,
 		includesNumberChecker,
 		validator,
 		checkPostalCode,
+		validateAll,
 	};
 })();

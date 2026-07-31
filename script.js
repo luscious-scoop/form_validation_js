@@ -280,6 +280,8 @@ const ValidationChecker = (function () {
 			ScreenController.ShowError(element.parentNode, error);
 			element.setCustomValidity(`${error}`);
 		}
+
+		return error;
 	};
 
 	function checkPostalCode() {
@@ -315,6 +317,7 @@ const ValidationChecker = (function () {
 			// The postal code follows the constraint, we use the ConstraintAPI to tell it
 			postalCodeField.setCustomValidity('');
 			ScreenController.hideError(postalCodeField.parentNode);
+			return true;
 		} else {
 			// The postal code doesn't follow the constraint, we use the ConstraintAPI to
 			// give a message about the format required for this country
@@ -323,10 +326,18 @@ const ValidationChecker = (function () {
 				postalCodeField.parentNode,
 				constraints[country][1],
 			);
+			return false;
 		}
 	}
 
 	const validateAll = () => {
+		let countryConstraint = false;
+		let postalConstraint = false;
+		let firstNameConstraint;
+		let lastNameConstraint;
+		let emailConstraint;
+		let passwordConstraint;
+		let confirmPasswordConstraint;
 		const countryInput = ScreenController.getCountryField();
 		if (countryInput.value === '') {
 			ScreenController.ShowError(
@@ -337,6 +348,7 @@ const ValidationChecker = (function () {
 		} else {
 			ScreenController.hideError(countryInput.parentNode);
 			countryInput.setCustomValidity('');
+			countryConstraint = true;
 		}
 
 		const firstNameInput = ScreenController.getFirstNameInput();
@@ -346,13 +358,32 @@ const ValidationChecker = (function () {
 		const confirmPasswordInput = ScreenController.getConfirmPasswordInput();
 		const postalCodeInput = ScreenController.getPostalCodeField();
 
-		ValidationChecker.validator(firstNameInput, 'field', 'number');
-		ValidationChecker.validator(lastNameInput, 'field', 'number');
-		ValidationChecker.validator(emailInput, true, false, true);
+		firstNameConstraint = ValidationChecker.validator(
+			firstNameInput,
+			'field',
+			'number',
+		);
+		lastNameConstraint = ValidationChecker.validator(
+			lastNameInput,
+			'field',
+			'number',
+		);
+		emailConstraint = ValidationChecker.validator(
+			emailInput,
+			true,
+			false,
+			true,
+		);
 
-		ValidationChecker.validator(passwordInput, true, false, false, true);
+		passwordConstraint = ValidationChecker.validator(
+			passwordInput,
+			true,
+			false,
+			false,
+			true,
+		);
 
-		ValidationChecker.validator(
+		confirmPasswordConstraint = ValidationChecker.validator(
 			confirmPasswordInput,
 			true,
 			false,
@@ -371,7 +402,19 @@ const ValidationChecker = (function () {
 			);
 			postalCodeInput.setCustomValidity(`${inputErrorMsgs.fieldEmpty}`);
 		} else if (postalCodeInput.value !== '' && countryInput.value !== '') {
-			checkPostalCode();
+			postalConstraint = checkPostalCode();
+		}
+
+		if (
+			!firstNameConstraint &&
+			!lastNameConstraint &&
+			!emailConstraint &&
+			!passwordConstraint &&
+			!confirmPasswordConstraint &&
+			countryConstraint &&
+			postalConstraint
+		) {
+			alert('Form Submitted. Thank You!');
 		}
 	};
 

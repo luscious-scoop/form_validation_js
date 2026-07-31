@@ -65,6 +65,20 @@ const ScreenController = (function () {
 		ValidationChecker.validator(passwordInput, true, false, false, true);
 	});
 
+	passwordInput.addEventListener('focusout', () => {
+		if (confirmPasswordInput.value !== '') {
+			ValidationChecker.validator(
+				confirmPasswordInput,
+				true,
+				false,
+				false,
+				true,
+				passwordInput,
+				true,
+			);
+		}
+	});
+
 	confirmPasswordInput.addEventListener('input', () => {
 		console.log('here');
 		ValidationChecker.validator(
